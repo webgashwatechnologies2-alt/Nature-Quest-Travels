@@ -1,0 +1,130 @@
+.stats-section {
+    padding: 120px 0;
+    background-color: var(--dark);
+    position: relative;
+    overflow: hidden;
+}
+
+.stats-section::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    top: -300px;
+    left: -300px;
+    background: radial-gradient(circle, rgba(56, 181, 113, 0.08) 0%, transparent 70%);
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+.stat-item {
+    padding: 50px 30px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 40px;
+    text-align: center;
+    transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    backdrop-filter: blur(10px);
+}
+
+.stat-item:hover {
+    background: rgba(56, 181, 113, 0.08);
+    transform: translateY(-10px);
+    border-color: rgba(56, 181, 113, 0.2);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+}
+
+.stat-icon-wrap {
+    width: 90px;
+    height: 90px;
+    background: rgba(56, 181, 113, 0.12);
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 24px;
+    margin: 0 auto 30px;
+    box-shadow: 0 10px 30px rgba(56, 181, 113, 0.2);
+    transition: all 0.5s;
+}
+
+.stat-item:hover .stat-icon-wrap {
+    background: var(--primary);
+    color: white;
+    transform: rotateY(180deg);
+}
+
+.stat-count {
+    font-size: 3rem;
+    font-weight: 800;
+    font-family: var(--font-display);
+    color: white;
+    margin-bottom: 10px;
+    display: block;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 992px) {
+    .stats-section {
+        padding: 80px 0;
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-section {
+        padding: 60px 0;
+    }
+
+    .stat-count {
+        font-size: 2.5rem;
+    }
+
+    .stat-label {
+        font-size: 1rem;
+    }
+
+    .stat-icon-wrap {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .stat-item {
+        padding: 30px 20px;
+        border-radius: 30px;
+    }
+
+    .stat-count {
+        font-size: 2rem;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+    }
+}

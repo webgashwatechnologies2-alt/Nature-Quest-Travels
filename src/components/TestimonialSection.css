@@ -1,0 +1,162 @@
+.testimonial-section {
+    padding: 120px 0;
+    background-color: #f7f9fc;
+    position: relative;
+    overflow: hidden;
+}
+
+.testimonial-header {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.subtitle-green {
+    font-family: 'Dancing Script', cursive;
+    color: #38b571;
+    font-size: 2.2rem;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.main-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #101a20;
+    letter-spacing: -1px;
+}
+
+.testimonial-carousel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.testimonial-card {
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+}
+
+.quote-icon {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    color: rgba(56, 181, 113, 0.15);
+}
+
+.stars-row {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 25px;
+}
+
+.testimonial-text {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #4b5563;
+    margin-bottom: 35px;
+    font-style: italic;
+    min-height: 5.4em;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.author-info h4 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #101a20;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.author-info span {
+    font-size: 0.95rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+@media (max-width: 992px) {
+    .testimonial-section {
+        padding: 80px 0;
+    }
+
+    .testimonial-carousel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .testimonial-section {
+        padding: 60px 0;
+    }
+
+    .testimonial-carousel {
+        grid-template-columns: 1fr;
+    }
+
+    .main-title {
+        font-size: 2.5rem;
+    }
+
+    .subtitle-green {
+        font-size: 1.8rem;
+    }
+
+    .testimonial-card {
+        padding: 40px 30px;
+    }
+
+    .testimonial-text {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .testimonial-section {
+        padding: 50px 0;
+    }
+
+    .main-title {
+        font-size: 2rem;
+    }
+
+    .subtitle-green {
+        font-size: 1.5rem;
+    }
+
+    .testimonial-card {
+        padding: 30px 20px;
+        border-radius: 24px;
+    }
+
+    .testimonial-text {
+        font-size: 1rem;
+        min-height: auto;
+        margin-bottom: 25px;
+    }
+
+    .testimonial-author {
+        gap: 15px;
+    }
+
+    .author-info h4 {
+        font-size: 1.1rem;
+    }
+
+    .author-info span {
+        font-size: 0.85rem;
+    }
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Working Email Form</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            max-width: 600px; 
+            margin: 50px auto; 
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group { margin: 15px 0; }
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: bold;
+            color: #333;
+        }
+        input, select, textarea { 
+            width: 100%; 
+            padding: 12px; 
+            margin-bottom: 15px; 
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        button { 
+            width: 100%;
+            padding: 15px; 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+            font-size: 16px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        button:hover { background: #0056b3; }
+        .result { 
+            margin-top: 20px; 
+            padding: 15px; 
+            border-radius: 5px; 
+            font-weight: bold;
+        }
+        .success { 
+            background: #d4edda; 
+            color: #155724; 
+            border: 1px solid #c3e6cb;
+        }
+        .error { 
+            background: #f8d7da; 
+            color: #721c24; 
+            border: 1px solid #f5c6cb;
+        }
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📧 Working Email Form</h2>
+        
+        <div class="warning">
+            <strong>⚠️ Important:</strong> This form uses Formspree for testing. 
+            For production, deploy to your Hostinger server to use the PHP email system.
+        </div>
+        
+        <form id="workingForm">
+            <div class="form-group">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" required placeholder="Enter your name">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+            </div>
+            
+            <div class="form-group">
+                <label for="subject">Subject:</label>
+                <input type="text" id="subject" name="subject" required placeholder="Your inquiry subject">
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5" required placeholder="Tell us about your travel plans..."></textarea>
+            </div>
+            
+            <button type="submit">📤 Send Email</button>
+        </form>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        document.getElementById('workingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const resultDiv = document.getElementById('result');
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            // Show loading
+            resultDiv.className = 'result';
+            resultDiv.innerHTML = '⏳ Sending email...';
+            
+            try {
+                // Method 1: Try Formspree (you need to create an account)
+                const formspreeEndpoint = 'https://formspree.io/f/xqakpwza'; // Replace with your actual form ID
+                
+                const response = await fetch(formspreeEndpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                if (response.ok) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        ✅ <strong>Email Sent Successfully!</strong><br>
+                        Form submitted via Formspree.<br>
+                        Check your Formspree dashboard for the submission.<br><br>
+                        <em>For production deployment, upload to Hostinger server.</em>
+                    `;
+                    e.target.reset();
+                } else {
+                    throw new Error('Formspree submission failed');
+                }
+                
+            } catch (error) {
+                // Method 2: Fallback - Log to console and show message
+                console.log('📧 Email Data (would go to info@naturequesttravels.com):', data);
+                
+                resultDiv.className = 'result warning';
+                resultDiv.innerHTML = `
+                    ⚠️ <strong>Development Mode</strong><br>
+                    Email data logged to console (press F12 to see).<br><br>
+                    <strong>To make this work:</strong><br>
+                    1. Deploy to Hostinger server (recommended)<br>
+                    2. Or set up Formspree account<br>
+                    3. Or use local PHP server (XAMPP)<br><br>
+                    <em>Current data: Name: ${data.name}, Email: ${data.email}</em>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

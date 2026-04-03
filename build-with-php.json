@@ -1,0 +1,24 @@
+{
+  "name": "build-with-php",
+  "version": "1.0.0",
+  "description": "Build script that includes PHP files",
+  "scripts": {
+    "build:full": "npm run build && npm run copy-php",
+    "copy-php": "copy-files-from-to",
+    "copy-files": "cp send_mail.php dist/ && cp send_mail_debug.php dist/ && cp -r PHPMailer dist/"
+  },
+  "copyFilesFromTo": [
+    {
+      "from": "send_mail.php",
+      "to": "dist/send_mail.php"
+    },
+    {
+      "from": "send_mail_debug.php", 
+      "to": "dist/send_mail_debug.php"
+    },
+    {
+      "from": "PHPMailer",
+      "to": "dist/PHPMailer"
+    }
+  ]
+}

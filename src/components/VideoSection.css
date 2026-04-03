@@ -1,0 +1,221 @@
+.video-section-new {
+    position: relative;
+    padding: 180px 0;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+.video-parallax-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    z-index: 1;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(0deg, rgba(16, 26, 32, 0.9) 0%, rgba(16, 26, 32, 0.4) 100%);
+    z-index: 2;
+}
+
+.video-content-wrapper {
+    position: relative;
+    z-index: 5;
+}
+
+.video-play-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.video-play-btn {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    background: var(--primary);
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(56, 181, 113, 0.4);
+    transition: all 0.3s;
+    outline: none;
+}
+
+.video-play-btn:hover {
+    transform: scale(1.1);
+    background: var(--primary-deep);
+}
+
+.play-pulse-1,
+.play-pulse-2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    animation: pulse-out 3s infinite linear;
+}
+
+.play-pulse-2 {
+    animation-delay: 1.5s;
+}
+
+@keyframes pulse-out {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(2.5);
+        opacity: 0;
+    }
+}
+
+.video-intro-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.video-main-title {
+    font-size: 4rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 30px;
+}
+
+.video-description {
+    font-size: 1.25rem;
+    max-width: 800px;
+    margin: 0 auto 60px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.7;
+}
+
+.video-stats-mini {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    width: fit-content;
+    margin: 0 auto;
+    padding: 20px 40px;
+    border-radius: 60px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mini-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.mini-num {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.mini-lab {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.mini-divider {
+    width: 1px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 992px) {
+    .video-section-new {
+        padding: 120px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .video-section-new {
+        padding: 80px 0;
+    }
+
+    .video-main-title {
+        font-size: 2.8rem;
+    }
+
+    .video-stats-mini {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+        gap: 20px;
+        border-radius: 30px;
+        padding: 30px 20px;
+    }
+
+    .mini-divider {
+        display: none;
+    }
+
+    .video-intro-text {
+        font-size: 0.9rem;
+    }
+
+    .video-description {
+        font-size: 1rem;
+        margin-bottom: 40px;
+        padding: 0 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .video-section-new {
+        padding: 60px 0;
+    }
+
+    .video-main-title {
+        font-size: 2rem;
+    }
+
+    .video-play-btn {
+        width: 80px;
+        height: 80px;
+    }
+
+    .video-play-area {
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .video-stats-mini {
+        padding: 20px;
+    }
+
+    .mini-num {
+        font-size: 1.25rem;
+    }
+}
